@@ -1,0 +1,31 @@
+slice_name: 'Источники: свежесть и последняя загрузка'
+description: Все ли источники загружаются вовремя?
+certified_by: null
+certification_details: null
+viz_type: table
+params:
+  viz_type: table
+  query_mode: raw
+  all_columns:
+  - source
+  - status
+  - loaded_at
+  - data_until
+  - days_behind
+  - rows_added
+  - rows_updated
+  - error
+  adhoc_filters: []
+  row_limit: 1000
+  order_by_cols: []
+  include_search: false
+  server_pagination: false
+  show_cell_bars: false
+  table_timestamp_format: '%d.%m.%Y %H:%M'
+  allow_rearrange_columns: false
+  datasource: 9__table
+query_context: null
+cache_timeout: null
+uuid: 529991bc-df6b-4c30-b3d8-b278654de840
+version: 1.0.0
+dataset_uuid: d521358f-e59d-4470-a147-a5b45192ce71

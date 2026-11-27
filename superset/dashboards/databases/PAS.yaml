@@ -1,0 +1,16 @@
+database_name: PAS
+sqlalchemy_uri: postgresql://bi_reader:password_set_at_startup@db:5432/pas
+cache_timeout: null
+expose_in_sqllab: true
+allow_run_async: false
+allow_ctas: false
+allow_cvas: false
+allow_dml: false
+allow_file_upload: false
+extra:
+  metadata_params: {}
+  engine_params: {}
+  metadata_cache_timeout: {}
+  schemas_allowed_for_file_upload: []
+uuid: 43b985c5-75fb-4e07-b486-e85413c9eb42
+version: 1.0.0

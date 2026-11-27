@@ -1,0 +1,32 @@
+slice_name: Проверки качества в последнем запуске
+description: Прошли ли данные проверки перед прогнозом?
+certified_by: null
+certification_details: null
+viz_type: table
+params:
+  viz_type: table
+  query_mode: raw
+  all_columns:
+  - result
+  - check_type
+  - check_name
+  - table_name
+  - severity
+  - details
+  adhoc_filters: []
+  row_limit: 1000
+  order_by_cols:
+  - '["result", true]'
+  - '["check_type", true]'
+  - '["check_name", true]'
+  include_search: false
+  server_pagination: false
+  show_cell_bars: false
+  table_timestamp_format: '%d.%m.%Y %H:%M'
+  allow_rearrange_columns: false
+  datasource: 6__table
+query_context: null
+cache_timeout: null
+uuid: baac4b3c-1734-4992-aba1-17007c17b339
+version: 1.0.0
+dataset_uuid: 7c7d98a9-8984-4131-b47e-e6f22c383c6c

@@ -1,16 +1,19 @@
-# Настройки Superset для проекта. Секреты берутся из переменных окружения
+# настройки Superset, секреты из переменных окружения
 import os
 
 SECRET_KEY = os.environ["SUPERSET_SECRET_KEY"]
-# Метаданные самого Superset (пользователи, графики, дашборды) хранятся
-# в SQLite внутри тома superset_home; данные проекта — в PostgreSQL
+# служебная база Superset (пользователи, графики, дашборды)
+# хранится в SQLite на томе superset_data
 SQLALCHEMY_DATABASE_URI = "sqlite:////app/superset_home/superset.db"
 
 BABEL_DEFAULT_LOCALE = "ru"
 LANGUAGES = {"ru": {"flag": "ru", "name": "Русский"},
              "en": {"flag": "us", "name": "English"}}
 
-FEATURE_FLAGS = {"DASHBOARD_NATIVE_FILTERS": True, "DASHBOARD_CROSS_FILTERS": True}
-# Кэш результатов на 5 минут: дашборд не нагружает базу при каждом открытии,
-# а свежие данные после запуска конвейера появляются не позже чем через 5 минут
+FEATURE_FLAGS = {"DASHBOARD_NATIVE_FILTERS": True}
+# кэш запросов на 5 минут
 DATA_CACHE_CONFIG = {"CACHE_TYPE": "SimpleCache", "CACHE_DEFAULT_TIMEOUT": 300}
+
+# числа по-русски: 12 345,6
+D3_FORMAT = {"decimal": ",", "thousands": " ", "grouping": [3],
+             "currency": ["", ""]}

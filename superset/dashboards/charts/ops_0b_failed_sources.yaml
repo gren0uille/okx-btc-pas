@@ -1,0 +1,22 @@
+slice_name: Источников с ошибкой
+description: Загрузились ли все источники?
+certified_by: null
+certification_details: null
+viz_type: big_number_total
+params:
+  viz_type: big_number_total
+  metric:
+    expressionType: SQL
+    sqlExpression: SUM(CASE WHEN status = 'ошибка' THEN 1 ELSE 0 END)
+    label: Источников с ошибкой
+  adhoc_filters: []
+  subheader: из четырёх, норма 0
+  y_axis_format: ',.0f'
+  header_font_size: 0.4
+  subheader_font_size: 0.15
+  datasource: 4__table
+query_context: null
+cache_timeout: null
+uuid: b34c8c66-b898-5c74-9c7e-61de2a2ac48b
+version: 1.0.0
+dataset_uuid: d521358f-e59d-4470-a147-a5b45192ce71

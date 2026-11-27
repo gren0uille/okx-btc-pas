@@ -1,0 +1,22 @@
+slice_name: Объём к норме
+description: Будет ли завтра торговля активнее обычного?
+certified_by: null
+certification_details: null
+viz_type: big_number_total
+params:
+  viz_type: big_number_total
+  metric:
+    expressionType: SQL
+    sqlExpression: MAX(volume_vs_30d)
+    label: Отклонение
+  adhoc_filters: []
+  subheader: к среднему за 30 дней
+  y_axis_format: +.1%
+  header_font_size: 0.4
+  subheader_font_size: 0.15
+  datasource: 4__table
+query_context: null
+cache_timeout: null
+uuid: 16257410-21a4-4f99-9139-7c557439c216
+version: 1.0.0
+dataset_uuid: 3d8369f7-2f92-4114-9158-afd572c11200

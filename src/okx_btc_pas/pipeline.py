@@ -1,118 +1,88 @@
-# Запуск всего конвейера одной командой
-#
-#   загрузка 4 источников → clean → проверки качества → витрина →
-#   проверки витрины → модели и прогноз → метаданные и представления
-#
-# Если проверка с критичностью critical не пройдена, конвейер
-# останавливается до построения прогноза: пользователь увидит на
-# операционном дашборде причину, а не прогноз по испорченным данным.
-#
-# Однократно:      python -m okx_btc_pas.pipeline
-# По расписанию:   python -m okx_btc_pas.pipeline --daily-at 00:30
-#   (время UTC; OKX закрывает сутки в 00:00 UTC, запас на публикацию)
+# конвейер: шаги 1–6 по порядку, итог в meta.pipeline_runs
+# один запуск: python -m okx_btc_pas.pipeline
+# каждый день: python -m okx_btc_pas.pipeline daily
 
-import argparse
 import json
-import os
+import sys
 import time
-from datetime import datetime, timedelta, timezone
+from datetime import timedelta
 
-from sqlalchemy import create_engine
+from .db import connect, create_tables, new_run_id, now, run_sql
+from .step1_load import load_all_sources
+from .step2_clean import build_clean
+from .step3_mart import build_mart
+from .step4_quality import run_quality_checks
+from .step5_model import run_models
+from .step6_metadata import update_metadata
 
-from .cleaning import build_clean
-from .db import initialize_database
-from .ingestion import SOURCES, run_loader
-from .lineage import record_run, register_metadata
-from .mart import build_mart
-from .model import run_models
-from .quality import run_mart_checks, run_source_checks
-from .views import create_views, grant_bi_reader
+# OKX закрывает сутки в 00:00 UTC, полчаса запаса на публикацию
+RUN_AT_HOUR = 0
+RUN_AT_MINUTE = 30
 
 
-def run_pipeline(engine, now=None, session=None):
-    started = now or datetime.now(timezone.utc)
-    run_id = started.strftime("%Y%m%dT%H%M%SZ")
+def run_pipeline(engine, session=None):
+    run_id = new_run_id()
+    started = now()
     steps = {}
-    status, error = "success", None
+    status, error = "успешно", None
+
     try:
-        initialize_database(engine)
-        register_metadata(engine)
+        create_tables(engine)
+        steps["1 загрузка"] = load_all_sources(engine, run_id, session)
+        steps["2 clean"] = build_clean(engine, run_id)
+        steps["3 витрина"] = build_mart(engine)
 
-        loads = {}
-        for source in SOURCES:
-            try:
-                result = run_loader(engine, source, session=session, run_id=run_id)
-                loads[source] = f"+{result['rows_added']} ~{result['rows_updated']}"
-            except RuntimeError as exc:
-                # Сбой одного источника не прерывает запуск: решение о
-                # допустимости принимают проверки свежести ниже
-                loads[source] = f"сбой: {exc.args[0].get('error_message')}"
-        steps["load"] = loads
+        quality = run_quality_checks(engine, run_id)
+        critical = quality["критичных ошибок"]
+        steps["4 проверки"] = {"проверок": quality["проверок"],
+                               "критичных ошибок": critical}
 
-        steps["clean"] = build_clean(engine, run_id=run_id)
-        checks = run_source_checks(engine, run_id=run_id)
-        steps["quality_sources"] = checks
-        if checks["critical"]:
-            status = "stopped_by_quality"
-            return _finish(engine, run_id, started, status, steps, None)
+        if critical > 0:
+            status = "остановлен проверкой качества"
+        else:
+            steps["5 модели"] = run_models(engine, run_id)
 
-        steps["mart"] = build_mart(engine)
-        checks = run_mart_checks(engine, run_id=run_id)
-        steps["quality_mart"] = checks
-        if checks["critical"]:
-            status = "stopped_by_quality"
-            return _finish(engine, run_id, started, status, steps, None)
-
-        summary = run_models(engine, run_id=run_id)
-        steps["models"] = {target: {"champion": summary[target]["champion"],
-                                    "next_day": summary[target].get("next_day")}
-                           for target in ("volume", "volatility")}
-        steps["views"] = create_views(engine)
-        grant_bi_reader(engine, os.environ.get("BI_READER_PASSWORD"))
+        steps["6 метаданные"] = update_metadata(engine)
     except Exception as exc:
-        status = "failed"
-        error = f"{type(exc).__name__}: {exc}"[:2000]
-    return _finish(engine, run_id, started, status, steps, error)
+        status = "ошибка"
+        error = f"{type(exc).__name__}: {exc}"[:1000]
+
+    with engine.begin() as conn:
+        run_sql(conn, """
+            INSERT INTO meta.pipeline_runs
+                (run_id, started_at, finished_at, status, details,
+                 error_message)
+            VALUES
+                (:run_id, :started_at, :finished_at, :status, :details,
+                 :error)
+        """, {"run_id": run_id, "started_at": started, "finished_at": now(),
+              "status": status, "error": error,
+              "details": json.dumps(steps, ensure_ascii=False, default=str)})
+
+    return {"run_id": run_id, "статус": status, "шаги": steps, "ошибка": error}
 
 
-def _finish(engine, run_id, started, status, steps, error):
-    record_run(engine, run_id, started, status, steps, error)
-    return {"run_id": run_id, "status": status, "steps": steps, "error": error}
-
-
-def _seconds_until(hour, minute):
-    now = datetime.now(timezone.utc)
-    target = now.replace(hour=hour, minute=minute, second=0, microsecond=0)
-    if target <= now:
-        target += timedelta(days=1)
-    return (target - now).total_seconds()
-
-
-def main():
-    parser = argparse.ArgumentParser(description="Запуск конвейера ПАС")
-    parser.add_argument("--daily-at", metavar="HH:MM",
-                        help="запускать ежедневно в указанное время UTC")
-    args = parser.parse_args()
-    database_url = os.environ.get("DATABASE_URL")
-    if not database_url:
-        parser.error("DATABASE_URL is required")
-    engine = create_engine(database_url)
-
-    if not args.daily_at:
-        result = run_pipeline(engine)
-        print(json.dumps(result, ensure_ascii=False, indent=2, default=str))
-        raise SystemExit(0 if result["status"] == "success" else 1)
-
-    hour, minute = (int(part) for part in args.daily_at.split(":"))
-    # Первый запуск сразу, чтобы после развёртывания данные появились без ожидания
-    while True:
-        result = run_pipeline(engine)
-        print(json.dumps({k: result[k] for k in ("run_id", "status", "error")},
-                         ensure_ascii=False), flush=True)
-        wait = _seconds_until(hour, minute)
-        print(f"следующий запуск через {wait / 3600:.1f} ч", flush=True)
-        time.sleep(wait)
+# сколько секунд ждать до ближайшего времени HH:MM по UTC
+def seconds_until(hour, minute):
+    current = now()
+    next_run = current.replace(hour=hour, minute=minute,
+                               second=0, microsecond=0)
+    if next_run <= current:
+        next_run = next_run + timedelta(days=1)
+    return (next_run - current).total_seconds()
 
 
 if __name__ == "__main__":
-    main()
+    engine = connect()
+    if len(sys.argv) == 1:
+        result = run_pipeline(engine)
+        print(json.dumps(result, ensure_ascii=False, indent=2, default=str))
+    else:
+        # первый запуск сразу, дальше каждый день в RUN_AT по UTC
+        while True:
+            result = run_pipeline(engine)
+            print(result["run_id"], result["статус"], result["ошибка"] or "",
+                  flush=True)
+            wait = seconds_until(RUN_AT_HOUR, RUN_AT_MINUTE)
+            print(f"следующий запуск через {wait / 3600:.1f} ч", flush=True)
+            time.sleep(wait)

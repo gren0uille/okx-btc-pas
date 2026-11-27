@@ -1,0 +1,28 @@
+slice_name: Последние запуски конвейера
+description: Отрабатывает ли конвейер каждый день?
+certified_by: null
+certification_details: null
+viz_type: table
+params:
+  viz_type: table
+  query_mode: raw
+  all_columns:
+  - run
+  - status
+  - duration_sec
+  - error
+  adhoc_filters: []
+  row_limit: 14
+  order_by_cols:
+  - '["started_at", false]'
+  include_search: false
+  server_pagination: false
+  show_cell_bars: false
+  table_timestamp_format: '%d.%m.%Y %H:%M'
+  allow_rearrange_columns: false
+  datasource: 8__table
+query_context: null
+cache_timeout: null
+uuid: 4cdee4b2-00b9-4330-80b1-e37bc63ded58
+version: 1.0.0
+dataset_uuid: cc8ca82e-e356-4699-8f4e-2ea096dec433

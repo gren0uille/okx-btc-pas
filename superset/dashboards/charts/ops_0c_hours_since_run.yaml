@@ -1,0 +1,22 @@
+slice_name: Часов с последнего запуска
+description: Работает ли расписание?
+certified_by: null
+certification_details: null
+viz_type: big_number_total
+params:
+  viz_type: big_number_total
+  metric:
+    expressionType: SQL
+    sqlExpression: MIN(EXTRACT(EPOCH FROM now() - started_at) / 3600)
+    label: Часов с последнего запуска
+  adhoc_filters: []
+  subheader: конвейер запускается раз в сутки
+  y_axis_format: ',.1f'
+  header_font_size: 0.4
+  subheader_font_size: 0.15
+  datasource: 4__table
+query_context: null
+cache_timeout: null
+uuid: 736d7027-5fdf-5662-bf4e-cd9858b82332
+version: 1.0.0
+dataset_uuid: cc8ca82e-e356-4699-8f4e-2ea096dec433

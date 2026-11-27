@@ -1,0 +1,42 @@
+slice_name: 'Объём: прогноз и факт за 90 дней, BTC'
+description: Насколько прогнозу объёма можно верить?
+certified_by: null
+certification_details: null
+viz_type: echarts_timeseries_line
+params:
+  viz_type: echarts_timeseries_line
+  x_axis: day
+  time_grain_sqla: P1D
+  metrics:
+  - expressionType: SQL
+    sqlExpression: AVG(volume_fact)
+    label: Факт
+  - expressionType: SQL
+    sqlExpression: AVG(volume_forecast)
+    label: Прогноз
+  groupby: []
+  row_limit: 10000
+  adhoc_filters:
+  - expressionType: SIMPLE
+    subject: day
+    operator: TEMPORAL_RANGE
+    comparator: Last quarter
+    clause: WHERE
+  time_range: Last quarter
+  show_legend: true
+  legendType: plain
+  legendOrientation: top
+  rich_tooltip: true
+  zoomable: false
+  markerEnabled: true
+  y_axis_format: ',.0f'
+  x_axis_time_format: '%d.%m.%Y'
+  tooltipTimeFormat: '%d.%m.%Y'
+  truncate_metric: true
+  datasource: 1__table
+  markerSize: 3
+query_context: null
+cache_timeout: null
+uuid: 90eff451-b034-45d1-9f05-2ab33a57be5a
+version: 1.0.0
+dataset_uuid: 0a5ca764-7344-4b22-b7f9-ec84829c8f58

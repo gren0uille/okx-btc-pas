@@ -1,0 +1,28 @@
+slice_name: 'Происхождение показателя: от источника до дашборда'
+description: Откуда берётся число на предметном дашборде?
+certified_by: null
+certification_details: null
+viz_type: table
+params:
+  viz_type: table
+  query_mode: raw
+  all_columns:
+  - step_no
+  - stage
+  - object_name
+  - description
+  adhoc_filters: []
+  row_limit: 1000
+  order_by_cols:
+  - '["step_no", true]'
+  include_search: false
+  server_pagination: false
+  show_cell_bars: false
+  table_timestamp_format: '%d.%m.%Y %H:%M'
+  allow_rearrange_columns: false
+  datasource: 5__table
+query_context: null
+cache_timeout: null
+uuid: ec2e8de1-c4e3-46c0-a5cf-c4b333345984
+version: 1.0.0
+dataset_uuid: 3f9ad2ee-0978-40f6-804a-33181287dc1d

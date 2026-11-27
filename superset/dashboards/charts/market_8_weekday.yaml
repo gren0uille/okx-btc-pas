@@ -1,0 +1,33 @@
+slice_name: Средний объём по дням недели, BTC
+description: В какие дни недели торгуют больше?
+certified_by: null
+certification_details: null
+viz_type: echarts_timeseries_bar
+params:
+  viz_type: echarts_timeseries_bar
+  x_axis: weekday
+  metrics:
+  - expressionType: SQL
+    sqlExpression: AVG(volume_btc)
+    label: Средний объём
+  groupby: []
+  row_limit: 10000
+  adhoc_filters:
+  - expressionType: SIMPLE
+    subject: day
+    operator: TEMPORAL_RANGE
+    comparator: No filter
+    clause: WHERE
+  time_range: No filter
+  show_legend: false
+  rich_tooltip: true
+  y_axis_format: ',.0f'
+  truncate_metric: true
+  show_value: true
+  x_axis_sort_asc: true
+  datasource: 2__table
+query_context: null
+cache_timeout: null
+uuid: f9d7b74e-496b-4ceb-96fb-899d992404be
+version: 1.0.0
+dataset_uuid: 2cd30335-f2e6-4712-b061-0265652cfec7

@@ -1,0 +1,22 @@
+slice_name: Волатильность завтра
+description: Насколько сильно будет колебаться цена завтра?
+certified_by: null
+certification_details: null
+viz_type: big_number_total
+params:
+  viz_type: big_number_total
+  metric:
+    expressionType: SQL
+    sqlExpression: MAX(volatility)
+    label: Волатильность
+  adhoc_filters: []
+  subheader: размах цены за сутки
+  y_axis_format: .2%
+  header_font_size: 0.4
+  subheader_font_size: 0.15
+  datasource: 4__table
+query_context: null
+cache_timeout: null
+uuid: 6f23da8f-1f4e-43cd-bf81-165dce618fc7
+version: 1.0.0
+dataset_uuid: 3d8369f7-2f92-4114-9158-afd572c11200

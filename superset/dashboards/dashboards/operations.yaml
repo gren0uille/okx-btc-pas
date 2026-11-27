@@ -1,0 +1,276 @@
+dashboard_title: 'Конвейер данных: состояние и качество'
+description: null
+css: null
+slug: operations
+certified_by: null
+certification_details: null
+published: true
+uuid: 76094440-338c-4fda-89a7-c4260cb0b9c9
+position:
+  DASHBOARD_VERSION_KEY: v2
+  ROOT_ID:
+    type: ROOT
+    id: ROOT_ID
+    children:
+    - GRID_ID
+  GRID_ID:
+    type: GRID
+    id: GRID_ID
+    children:
+    - ROW-0
+    - ROW-cards
+    - ROW-1
+    - ROW-2
+    - ROW-3
+    - ROW-4
+    parents:
+    - ROOT_ID
+  HEADER_ID:
+    id: HEADER_ID
+    type: HEADER
+    meta:
+      text: 'Конвейер данных: состояние и качество'
+  MARKDOWN-intro:
+    type: MARKDOWN
+    id: MARKDOWN-intro
+    children: []
+    meta:
+      width: 12
+      height: 8
+      code: '**Для кого:** тот, кто сопровождает систему. **Что:** загрузились ли
+        источники, прошли ли проверки качества, отработал ли конвейер и откуда берётся
+        каждый показатель. Если критичная проверка не пройдена, прогноз в этот день
+        не строится.'
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - ROW-0
+  CHART-o_sources:
+    type: CHART
+    id: CHART-o_sources
+    children: []
+    meta:
+      width: 12
+      height: 30
+      chartId: 10
+      uuid: 529991bc-df6b-4c30-b3d8-b278654de840
+      sliceName: 'Источники: свежесть и последняя загрузка'
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - ROW-1
+  CHART-o_quality:
+    type: CHART
+    id: CHART-o_quality
+    children: []
+    meta:
+      width: 12
+      height: 76
+      chartId: 11
+      uuid: baac4b3c-1734-4992-aba1-17007c17b339
+      sliceName: Проверки качества в последнем запуске
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - ROW-2
+  CHART-o_runs:
+    type: CHART
+    id: CHART-o_runs
+    children: []
+    meta:
+      width: 6
+      height: 30
+      chartId: 12
+      uuid: 4cdee4b2-00b9-4330-80b1-e37bc63ded58
+      sliceName: Последние запуски конвейера
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - ROW-3
+  CHART-o_revisions:
+    type: CHART
+    id: CHART-o_revisions
+    children: []
+    meta:
+      width: 6
+      height: 30
+      chartId: 13
+      uuid: 15d82c96-8f7b-49c5-b39b-7f466315085d
+      sliceName: Исправления значений источниками
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - ROW-3
+  CHART-o_lineage:
+    type: CHART
+    id: CHART-o_lineage
+    children: []
+    meta:
+      width: 12
+      height: 42
+      chartId: 14
+      uuid: ec2e8de1-c4e3-46c0-a5cf-c4b333345984
+      sliceName: 'Происхождение показателя: от источника до дашборда'
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - ROW-4
+  ROW-0:
+    type: ROW
+    id: ROW-0
+    children:
+    - MARKDOWN-intro
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    meta:
+      background: BACKGROUND_TRANSPARENT
+  ROW-1:
+    type: ROW
+    id: ROW-1
+    children:
+    - CHART-o_sources
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    meta:
+      background: BACKGROUND_TRANSPARENT
+  ROW-2:
+    type: ROW
+    id: ROW-2
+    children:
+    - CHART-o_quality
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    meta:
+      background: BACKGROUND_TRANSPARENT
+  ROW-3:
+    type: ROW
+    id: ROW-3
+    children:
+    - CHART-o_runs
+    - CHART-o_revisions
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    meta:
+      background: BACKGROUND_TRANSPARENT
+  ROW-4:
+    type: ROW
+    id: ROW-4
+    children:
+    - CHART-o_lineage
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    meta:
+      background: BACKGROUND_TRANSPARENT
+  ROW-cards:
+    type: ROW
+    id: ROW-cards
+    children:
+    - CHART-o_card0
+    - CHART-o_card1
+    - CHART-o_card2
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    meta:
+      background: BACKGROUND_TRANSPARENT
+  CHART-o_card0:
+    type: CHART
+    id: CHART-o_card0
+    children: []
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - ROW-cards
+    meta:
+      width: 4
+      height: 20
+      chartId: 15
+      uuid: c5136294-97c3-5c44-8276-1ad0a204f09d
+      sliceName: Непройденных проверок
+  CHART-o_card1:
+    type: CHART
+    id: CHART-o_card1
+    children: []
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - ROW-cards
+    meta:
+      width: 4
+      height: 20
+      chartId: 16
+      uuid: b34c8c66-b898-5c74-9c7e-61de2a2ac48b
+      sliceName: Источников с ошибкой
+  CHART-o_card2:
+    type: CHART
+    id: CHART-o_card2
+    children: []
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - ROW-cards
+    meta:
+      width: 4
+      height: 20
+      chartId: 17
+      uuid: 736d7027-5fdf-5662-bf4e-cd9858b82332
+      sliceName: Часов с последнего запуска
+metadata:
+  native_filter_configuration:
+  - id: NATIVE_FILTER-indicator
+    name: Показатель
+    filterType: filter_select
+    type: NATIVE_FILTER
+    targets:
+    - column:
+        name: indicator
+      datasetUuid: 3f9ad2ee-0978-40f6-804a-33181287dc1d
+    description: Чьё происхождение показать
+    controlValues:
+      multiSelect: false
+      enableEmptyFilter: true
+      defaultToFirstItem: false
+      searchAllOptions: false
+      inverseSelection: false
+    defaultDataMask:
+      extraFormData:
+        filters:
+        - col: indicator
+          op: IN
+          val:
+          - Объём торгов
+      filterState:
+        value:
+        - Объём торгов
+    cascadeParentIds: []
+    tabsInScope: []
+    chartsInScope:
+    - 14
+    scope:
+      rootPath:
+      - ROOT_ID
+      excluded:
+      - 10
+      - 11
+      - 12
+      - 13
+      - 15
+      - 16
+      - 17
+  refresh_frequency: 0
+  color_scheme: supersetColors
+  cross_filters_enabled: false
+  expanded_slices: {}
+  label_colors: {}
+  shared_label_colors: {}
+  timed_refresh_immune_slices: []
+  default_filters: '{}'
+  chart_configuration: {}
+  map_label_colors: {}
+  color_scheme_domain: []
+version: 1.0.0

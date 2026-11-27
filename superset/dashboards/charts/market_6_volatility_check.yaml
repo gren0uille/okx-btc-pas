@@ -1,0 +1,42 @@
+slice_name: 'Волатильность: прогноз и факт за 90 дней'
+description: Насколько прогнозу волатильности можно верить?
+certified_by: null
+certification_details: null
+viz_type: echarts_timeseries_line
+params:
+  viz_type: echarts_timeseries_line
+  x_axis: day
+  time_grain_sqla: P1D
+  metrics:
+  - expressionType: SQL
+    sqlExpression: AVG(volatility_fact)
+    label: Факт
+  - expressionType: SQL
+    sqlExpression: AVG(volatility_forecast)
+    label: Прогноз
+  groupby: []
+  row_limit: 10000
+  adhoc_filters:
+  - expressionType: SIMPLE
+    subject: day
+    operator: TEMPORAL_RANGE
+    comparator: Last quarter
+    clause: WHERE
+  time_range: Last quarter
+  show_legend: true
+  legendType: plain
+  legendOrientation: top
+  rich_tooltip: true
+  zoomable: false
+  markerEnabled: true
+  y_axis_format: .1%
+  x_axis_time_format: '%d.%m.%Y'
+  tooltipTimeFormat: '%d.%m.%Y'
+  truncate_metric: true
+  datasource: 1__table
+  markerSize: 3
+query_context: null
+cache_timeout: null
+uuid: 67defb2c-89e5-4f52-8516-fdd115f9d4a5
+version: 1.0.0
+dataset_uuid: 0a5ca764-7344-4b22-b7f9-ec84829c8f58

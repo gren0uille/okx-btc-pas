@@ -1,0 +1,30 @@
+slice_name: Точность моделей на 2025–2026 годах
+description: Лучше ли модель простого правила «завтра как сегодня»?
+certified_by: null
+certification_details: null
+viz_type: table
+params:
+  viz_type: table
+  query_mode: raw
+  all_columns:
+  - indicator
+  - model
+  - is_best
+  - mae
+  - mape
+  - r2
+  - vs_naive
+  adhoc_filters: []
+  row_limit: 1000
+  order_by_cols: []
+  include_search: false
+  server_pagination: false
+  show_cell_bars: false
+  table_timestamp_format: '%d.%m.%Y %H:%M'
+  allow_rearrange_columns: false
+  datasource: 3__table
+query_context: null
+cache_timeout: null
+uuid: b6837e89-e19a-474a-9e2c-a0a30b88b92b
+version: 1.0.0
+dataset_uuid: 8315ec70-5a70-42bf-9727-19f47bf49e22

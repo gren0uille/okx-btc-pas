@@ -1,0 +1,41 @@
+slice_name: Объём торгов и среднее за 30 дней, BTC
+description: Каков обычный уровень активности и как он менялся?
+certified_by: null
+certification_details: null
+viz_type: echarts_timeseries_line
+params:
+  viz_type: echarts_timeseries_line
+  x_axis: day
+  time_grain_sqla: P1D
+  metrics:
+  - expressionType: SQL
+    sqlExpression: AVG(volume_btc)
+    label: Объём за сутки
+  - expressionType: SQL
+    sqlExpression: AVG(volume_mean_30d)
+    label: Среднее за 30 дней
+  groupby: []
+  row_limit: 10000
+  adhoc_filters:
+  - expressionType: SIMPLE
+    subject: day
+    operator: TEMPORAL_RANGE
+    comparator: No filter
+    clause: WHERE
+  time_range: No filter
+  show_legend: true
+  legendType: plain
+  legendOrientation: top
+  rich_tooltip: true
+  zoomable: false
+  markerEnabled: false
+  y_axis_format: ',.0f'
+  x_axis_time_format: '%d.%m.%Y'
+  tooltipTimeFormat: '%d.%m.%Y'
+  truncate_metric: true
+  datasource: 2__table
+query_context: null
+cache_timeout: null
+uuid: d9b5fd6e-3be0-4889-99d5-c5f1f4cd32f3
+version: 1.0.0
+dataset_uuid: 2cd30335-f2e6-4712-b061-0265652cfec7

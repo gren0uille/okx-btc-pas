@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "okx-btc-pas"
 version = "0.1.0"
-description = "Educational forecasting system for OKX BTC-USDT spot trading"
+description = "Прогноз объёма торгов и волатильности BTC/USDT на OKX"
 requires-python = ">=3.11"
 dependencies = [
     "requests>=2.32,<3",
@@ -18,7 +18,12 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = ["pytest>=8,<9"]
-report = ["python-docx>=1.1,<2", "pypdf>=4,<6"]
+
+# SQL-файлы со структурой базы и представлениями должны попасть в пакет
+[tool.setuptools.package-data]
+okx_btc_pas = ["*.sql"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+# Предупреждение Python о датах в SQLite касается только тестовой базы
+filterwarnings = ["ignore:The default (date|datetime) adapter is deprecated:DeprecationWarning"]

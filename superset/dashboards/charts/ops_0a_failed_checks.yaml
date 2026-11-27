@@ -1,0 +1,22 @@
+slice_name: Непройденных проверок
+description: Прошли ли все проверки качества?
+certified_by: null
+certification_details: null
+viz_type: big_number_total
+params:
+  viz_type: big_number_total
+  metric:
+    expressionType: SQL
+    sqlExpression: SUM(CASE WHEN result = 'НЕ ПРОЙДЕНА' THEN 1 ELSE 0 END)
+    label: Непройденных проверок
+  adhoc_filters: []
+  subheader: в последнем запуске, норма 0
+  y_axis_format: ',.0f'
+  header_font_size: 0.4
+  subheader_font_size: 0.15
+  datasource: 4__table
+query_context: null
+cache_timeout: null
+uuid: c5136294-97c3-5c44-8276-1ad0a204f09d
+version: 1.0.0
+dataset_uuid: 7c7d98a9-8984-4131-b47e-e6f22c383c6c

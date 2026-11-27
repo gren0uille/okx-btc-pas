@@ -1,0 +1,26 @@
+slice_name: Исправления значений источниками
+description: Меняли ли источники уже загруженные значения задним числом?
+certified_by: null
+certification_details: null
+viz_type: table
+params:
+  viz_type: table
+  query_mode: raw
+  all_columns:
+  - factor
+  - dates_total
+  - dates_revised
+  adhoc_filters: []
+  row_limit: 1000
+  order_by_cols: []
+  include_search: false
+  server_pagination: false
+  show_cell_bars: false
+  table_timestamp_format: '%d.%m.%Y %H:%M'
+  allow_rearrange_columns: false
+  datasource: 7__table
+query_context: null
+cache_timeout: null
+uuid: 15d82c96-8f7b-49c5-b39b-7f466315085d
+version: 1.0.0
+dataset_uuid: 78c5fca1-7e91-4776-a772-494f6d33d040

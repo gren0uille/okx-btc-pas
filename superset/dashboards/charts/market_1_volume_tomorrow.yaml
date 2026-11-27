@@ -1,0 +1,22 @@
+slice_name: Объём завтра, BTC
+description: Сколько BTC наторгуют завтра?
+certified_by: null
+certification_details: null
+viz_type: big_number_total
+params:
+  viz_type: big_number_total
+  metric:
+    expressionType: SQL
+    sqlExpression: MAX(volume_btc)
+    label: Объём
+  adhoc_filters: []
+  subheader: прогноз на следующие сутки
+  y_axis_format: ',.0f'
+  header_font_size: 0.4
+  subheader_font_size: 0.15
+  datasource: 4__table
+query_context: null
+cache_timeout: null
+uuid: ae819814-b4b1-4f50-8d86-333cd42dbf27
+version: 1.0.0
+dataset_uuid: 3d8369f7-2f92-4114-9158-afd572c11200
