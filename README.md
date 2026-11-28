@@ -20,6 +20,8 @@ Superset открывается на http://localhost:8088, логин и пар
 
 ![Архитектура](docs/architecture.png)
 
+Исходник схемы для draw.io: `docs/architecture.drawio`.
+
 | Слой | Что хранит |
 |---|---|
 | raw | данные источников как есть, значения текстом |
